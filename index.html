@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Sandbox — Basic Testing Website</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-testid="brand-link">Test Sandbox</a>
+      <nav aria-label="Main navigation" class="nav-links">
+        <a href="#controls">Controls</a>
+        <a href="#form-section">Form</a>
+        <a href="#list-section">List</a>
+        <button id="theme-toggle" type="button" class="btn btn-secondary" data-testid="theme-toggle">
+          Dark Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container main-grid">
+    <section class="card hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Basic Website for Testing</h1>
+      <p class="muted">
+        A lightweight, zero-dependency static site with standard interactive controls, form validation,
+        dynamic DOM updates, and accessible landmarks for manual or automated testing.
+      </p>
+      <div class="actions">
+        <button id="open-modal-btn" type="button" class="btn btn-primary" data-testid="open-modal-btn">
+          Open Test Modal
+        </button>
+        <button id="reset-all-btn" type="button" class="btn btn-outline" data-testid="reset-all-btn">
+          Reset State
+        </button>
+      </div>
+    </section>
+
+    <section id="controls" class="card" aria-labelledby="controls-title">
+      <h2 id="controls-title">Interactive Counter</h2>
+      <p class="muted">Verify click events, state updates, and disabled states.</p>
+      <div class="counter-box">
+        <button id="decrement-btn" type="button" class="btn btn-secondary" data-testid="decrement-btn" aria-label="Decrease count">
+          -
+        </button>
+        <output id="counter-value" class="counter-value" data-testid="counter-value" for="decrement-btn increment-btn">
+          0
+        </output>
+        <button id="increment-btn" type="button" class="btn btn-primary" data-testid="increment-btn" aria-label="Increase count">
+          +
+        </button>
+      </div>
+      <p id="counter-status" class="status-text" data-testid="counter-status" aria-live="polite">
+        Count is zero.
+      </p>
+    </section>
+
+    <section id="form-section" class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Sample Form</h2>
+      <form id="test-form" novalidate data-testid="test-form">
+        <div class="field">
+          <label for="name-input">Name</label>
+          <input id="name-input" name="name" type="text" placeholder="Ada Lovelace" required data-testid="name-input" />
+        </div>
+
+        <div class="field">
+          <label for="email-input">Email</label>
+          <input id="email-input" name="email" type="email" placeholder="ada@example.com" required data-testid="email-input" />
+        </div>
+
+        <div class="field">
+          <label for="role-select">Role</label>
+          <select id="role-select" name="role" data-testid="role-select">
+            <option value="tester">QA Tester</option>
+            <option value="developer">Developer</option>
+            <option value="designer">Designer</option>
+          </select>
+        </div>
+
+        <label class="checkbox-field">
+          <input id="agree-checkbox" name="agree" type="checkbox" required data-testid="agree-checkbox" />
+          <span>Confirm test submission</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary" data-testid="submit-form-btn">Submit</button>
+      </form>
+      <div id="form-feedback" class="feedback" role="status" aria-live="polite" data-testid="form-feedback"></div>
+    </section>
+
+    <section id="list-section" class="card" aria-labelledby="list-title">
+      <h2 id="list-title">Dynamic Items</h2>
+      <form id="item-form" class="inline-form" data-testid="item-form">
+        <label class="sr-only" for="new-item-input">New item</label>
+        <input id="new-item-input" type="text" placeholder="Add a test item..." data-testid="new-item-input" />
+        <button type="submit" class="btn btn-primary" data-testid="add-item-btn">Add</button>
+      </form>
+      <ul id="items-list" class="item-list" data-testid="items-list">
+        <li class="item-row">
+          <label class="item-label">
+            <input type="checkbox" class="item-check" />
+            <span>Check responsive layout</span>
+          </label>
+          <button type="button" class="btn btn-small btn-danger remove-item-btn">Remove</button>
+        </li>
+        <li class="item-row">
+          <label class="item-label">
+            <input type="checkbox" class="item-check" />
+            <span>Verify form validation</span>
+          </label>
+          <button type="button" class="btn btn-small btn-danger remove-item-btn">Remove</button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Test Sandbox — Ready for manual, E2E, and accessibility checks.</small>
+    </div>
+  </footer>
+
+  <div id="test-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" data-testid="test-modal">
+    <div class="modal-panel">
+      <h2 id="modal-title">Test Modal Dialog</h2>
+      <p>Use this dialog to verify focus management, backdrop clicks, and Escape key handling.</p>
+      <div class="actions">
+        <button id="close-modal-btn" type="button" class="btn btn-primary" data-testid="close-modal-btn">
+          Close Modal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
